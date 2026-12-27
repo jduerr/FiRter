@@ -1,0 +1,7 @@
+{
+  "name": "FiRter",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
