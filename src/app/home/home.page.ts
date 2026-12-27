@@ -147,6 +147,11 @@ export class HomePage implements AfterViewInit, OnDestroy {
     clearTimeout(this.timer);
     URL.revokeObjectURL(this.photo.src);
   }
+  @HostListener('rangehint')
+  rangeHint() {
+    this.notify('Zum Ändern kurz halten, bis der Regler rosa wird, dann ziehen.');
+  }
+
   notify(text: string) {
     this.message = text;
     this.cd.markForCheck();

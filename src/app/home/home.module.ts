@@ -1,3 +1,4 @@
+import { TouchRangeDirective } from './touch-range';
 import { IconDirective } from './icon';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -8,7 +9,7 @@ import { HomePage } from './home.page';
 import { HomePageRoutingModule } from './home-routing.module';
 
 @NgModule({
-  imports: [IconDirective, CommonModule, FormsModule, IonicModule, HomePageRoutingModule],
+  imports: [TouchRangeDirective, IconDirective, CommonModule, FormsModule, IonicModule, HomePageRoutingModule],
   declarations: [HomePage],
 })
 export class HomePageModule {}

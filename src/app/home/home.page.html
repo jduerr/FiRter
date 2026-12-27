@@ -88,12 +88,9 @@
       </select>
       @if((e.preset.look|json)!=='{}'){<label class="amount"
         >Stärke
-        <input
-          type="range"
-          [(ngModel)]="e.amount"
-          (input)="preview(true)"
-          (change)="commit()"
-        />{{e.amount}}%</label
+        <span appRange
+          ><input type="range" [(ngModel)]="e.amount" (input)="preview(true)" (change)="commit()" /></span
+        >{{e.amount}}%</label
       >}
       <div class="actions">
         <button (click)="files.click()" title="Presets importieren">
@@ -142,19 +139,21 @@
           >}
         </div>
         @if(!closed[j]){@for(key of section[1];track key){@let limit=key==='exposure'?5:key==='hue'?180:100;
-        <label (dblclick)="e.values[key]=0;commit()"
-          >{{labels[key]}}<output
+        <label
+          ><span (dblclick)="e.values[key]=0;commit()">{{labels[key]}}</span
+          ><output
             >{{e.values[key]>0?'+':''}}{{key==='exposure'?(e.values[key]|number:'1.2-2'):e.values[key]}}</output
           >
-          <input
-            type="range"
-            [class]="key"
-            [min]="-limit"
-            [max]="limit"
-            [step]="key==='exposure'? 0.05 : 1"
-            [(ngModel)]="e.values[key]"
-            (input)="preview(true)"
-            (change)="commit()" /></label
+          <span appRange
+            ><input
+              type="range"
+              [class]="key"
+              [min]="-limit"
+              [max]="limit"
+              [step]="key==='exposure'? 0.05 : 1"
+              [(ngModel)]="e.values[key]"
+              (input)="preview(true)"
+              (change)="commit()" /></span></label
         >}}
       </div>
       } }@else if(tab===1){
@@ -177,13 +176,14 @@
         <h4>{{c}}-Ausgabe</h4>
         @for(ch of channels;track ch;let i=$index){<label
           >{{ch}}<output>{{e.matrix[j*3+i]}} %</output
-          ><input
-            type="range"
-            min="-200"
-            max="200"
-            [(ngModel)]="e.matrix[j*3+i]"
-            (input)="preview(true)"
-            (change)="commit()" /></label
+          ><span appRange
+            ><input
+              type="range"
+              min="-200"
+              max="200"
+              [(ngModel)]="e.matrix[j*3+i]"
+              (input)="preview(true)"
+              (change)="commit()" /></span></label
         >}}
       </div>
       }@else if(tab===2){
@@ -200,16 +200,24 @@
         </div>
         <label
           >Bildbereich<output>{{e.size}} %</output
-          ><input type="range" min="5" [(ngModel)]="e.size" (input)="preview(true)" (change)="commit()"
-        /></label>
+          ><span appRange
+            ><input
+              type="range"
+              min="5"
+              [(ngModel)]="e.size"
+              (input)="preview(true)"
+              (change)="commit()" /></span
+        ></label>
         <label
           >Horizontal<output>{{e.x}} %</output
-          ><input type="range" [(ngModel)]="e.x" (input)="preview(true)" (change)="commit()"
-        /></label>
+          ><span appRange
+            ><input type="range" [(ngModel)]="e.x" (input)="preview(true)" (change)="commit()" /></span
+        ></label>
         <label
           >Vertikal<output>{{e.y}} %</output
-          ><input type="range" [(ngModel)]="e.y" (input)="preview(true)" (change)="commit()"
-        /></label>
+          ><span appRange
+            ><input type="range" [(ngModel)]="e.y" (input)="preview(true)" (change)="commit()" /></span
+        ></label>
         <div class="row">
           <button class="secondary" (click)="e.turn=(e.turn+1)%4;commit()">
             <span appIcon="RotateCw"></span>90°</button
@@ -223,8 +231,14 @@
         <strong>Rahmen</strong
         ><label
           >Breite<output>{{e.border}} %</output
-          ><input type="range" max="25" [(ngModel)]="e.border" (input)="preview(true)" (change)="commit()"
-        /></label>
+          ><span appRange
+            ><input
+              type="range"
+              max="25"
+              [(ngModel)]="e.border"
+              (input)="preview(true)"
+              (change)="commit()" /></span
+        ></label>
         <div class="row">
           @for(c of ['#ffffff','#101114','#efe6d6','#f38daa'];track c){<button
             class="swatch"
@@ -264,7 +278,8 @@
     </select></label
   >
   @if(mime==='image/jpeg'){<label
-    >Qualität<output>{{quality}} %</output><input type="range" min="10" [(ngModel)]="quality" /></label
+    >Qualität<output>{{quality}} %</output
+    ><span appRange><input type="range" min="10" [(ngModel)]="quality" /></span></label
   >}
   <label
     >Größe<select [(ngModel)]="max">
@@ -299,7 +314,10 @@
   <p>FiRter · Lokale Fotoentwicklung für Infrarot und Farbe. Deine Bilder bleiben auf diesem Gerät.</p>
   <p>Beispiel: Pragser Wildsee, Foto von Luca Bravo auf Unsplash, digital in IR-Falschfarben bearbeitet.</p>
   <p>© 2026 Johannes Dürr (WhileCoffee) · MIT-Lizenz</p>
-  <p>Presets und die Installationsabfrage werden lokal gespeichert. Beim Aufruf über GitHub Pages verarbeitet GitHub Verbindungsdaten wie die IP-Adresse.</p>
+  <p>
+    Presets und die Installationsabfrage werden lokal gespeichert. Beim Aufruf über GitHub Pages verarbeitet
+    GitHub Verbindungsdaten wie die IP-Adresse.
+  </p>
   <button class="secondary" (click)="showLicenses()">Lizenzen und Bildnachweis</button>
   <button class="secondary" (click)="load();modal.close()">Beispielbild laden</button>} @if(message){
   <p>{{message}}</p>

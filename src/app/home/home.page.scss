@@ -292,7 +292,7 @@ strong,
   align-items: center;
   gap: 10px;
 }
-.amount input {
+.amount [appRange] {
   width: 85px;
   margin: 0;
 }
@@ -508,7 +508,7 @@ p {
   .presets {
     padding: 8px 14px;
   }
-  .amount input {
+  .amount [appRange] {
     width: 55px;
   }
 }
@@ -584,7 +584,7 @@ p {
     order: 3;
     flex: 0 0 95%;
   }
-  .amount input {
+  .amount [appRange] {
     flex: 1;
   }
   main {
@@ -690,4 +690,51 @@ button.compact {
   font: 12px/1.55 monospace;
   max-height: 60dvh;
   overflow-y: auto;
+}
+
+[appRange] {
+  display: block;
+  touch-action: pan-y pinch-zoom;
+  -webkit-touch-callout: none;
+}
+.amount input {
+  margin: 0;
+}
+@media (any-pointer: coarse) {
+  [appRange] {
+    display: flex;
+    align-items: center;
+    min-height: 38px;
+    cursor: ew-resize;
+    -webkit-tap-highlight-color: transparent;
+  }
+  [appRange]:not(.mouse) input[type='range'] {
+    pointer-events: none;
+  }
+  [appRange] input[type='range'] {
+    margin: 0;
+    height: 38px;
+  }
+  input::-webkit-slider-thumb {
+    width: 18px;
+    height: 18px;
+    margin-top: -7.5px;
+  }
+  input::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+  }
+  .adjusting input::-webkit-slider-thumb {
+    background: var(--pink);
+  }
+  .adjusting input::-moz-range-thumb {
+    background: var(--pink);
+  }
+  label:has(.adjusting) output {
+    color: var(--pink);
+  }
+}
+
+.toast:not(.invite) {
+  pointer-events: none;
 }

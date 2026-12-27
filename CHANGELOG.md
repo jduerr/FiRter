@@ -1,3 +1,11 @@
+# FiRter 1.0.2
+
+- Senkrechtes Wischen über Regler scrollt die Werkzeugleiste. Antippen und kleine Fingerbewegungen verändern den Wert nicht.
+- Zum Ändern 350 ms gedrückt halten und dann waagerecht ziehen. Loslassen sperrt den Regler wieder. Mit der Maus bleibt die direkte Bedienung erhalten. Der Finger kann an einer beliebigen Stelle der Leiste ansetzen.
+- Größere Touchflächen und sichtbare Hervorhebung während der Bearbeitung.
+
+Android: Update über die signierte Version 1.0.1 möglich (versionCode 3).
+
 # FiRter 1.0.1
 
 Erste Android- und Web-Version für die lokale Entwicklung von JPEG- und PNG-Aufnahmen.
