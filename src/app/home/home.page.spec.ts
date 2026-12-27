@@ -10,7 +10,7 @@ describe('HomePage', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [HomePageModule, RouterModule.forRoot([])]
+      imports: [HomePageModule, RouterModule.forRoot([])],
     }).compileComponents();
 
     fixture = TestBed.createComponent(HomePage);

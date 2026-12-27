@@ -1,15 +1,15 @@
 {
   "name": "FiRter",
-  "version": "0.0.1",
-  "author": "Ionic Framework",
-  "homepage": "https://ionicframework.com/",
+  "version": "1.0.0",
+  "author": "WhileCoffee",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "lint": "ng lint"
+    "lint": "ng lint",
+    "release:android": "bash scripts/release.sh"
   },
   "private": true,
   "dependencies": {
@@ -20,13 +20,18 @@
     "@angular/platform-browser": "22.3.3",
     "@angular/platform-browser-dynamic": "22.3.3",
     "@angular/router": "22.3.3",
+    "@angular/service-worker": "^22.3.3",
+    "@capacitor/android": "9.2.1",
     "@capacitor/app": "9.0.3",
     "@capacitor/core": "9.2.1",
     "@capacitor/haptics": "9.0.0",
     "@capacitor/keyboard": "9.0.0",
     "@capacitor/status-bar": "9.0.3",
+    "@fontsource-variable/inter": "^6.0.1",
     "@ionic/angular": "^9.0.0",
+    "fflate": "^0.8.4",
     "ionicons": "^8.1.0",
+    "lucide": "^1.96.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },
@@ -44,5 +49,5 @@
     "typescript-eslint": "^8.61.0",
     "vitest": "^5.1.0"
   },
-  "description": "An Ionic project"
+  "description": "Offline-Fotoeditor für Infrarot und Farbe"
 }

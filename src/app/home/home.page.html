@@ -1,20 +1,314 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
-  </ion-toolbar>
-</ion-header>
-
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
-
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+<div
+  class="studio"
+  [class.full]="full"
+  [class.library]="mobilePresets"
+  (dragover)="$event.preventDefault()"
+  (drop)="drop($event)"
+>
+  <input
+    hidden
+    #file
+    type="file"
+    accept="image/jpeg,image/png"
+    (change)="file.files?.length && load(file.files![0]); file.value=''"
+  />
+  <input
+    hidden
+    #files
+    type="file"
+    multiple
+    [attr.accept]="android?null:'.xmp,.lrtemplate,.lcpreset,.zip'"
+    (change)="import(files.files);files.value=''"
+  />
+  <header>
+    <button class="logo" (click)="open('Über FiRter')">
+      <img src="assets/icon/lens.svg" alt="" /><span>F<b>IR</b>ter</span>
+    </button>
+    <i></i
+    ><button class="secondary" (click)="file.click()" title="Bild öffnen">
+      <span appIcon="FolderOpen"></span><span class="wide">Bild öffnen</span>
+    </button>
+    <div class="meta">
+      <span>{{filename}}</span><small>{{photo.naturalWidth}} × {{photo.naturalHeight}}</small>
+    </div>
+    <div class="actions">
+      <button class="compact" appIcon="RotateCcw" title="Alles zurücksetzen" (click)="reset()"></button
+      ><button appIcon="Undo2" title="Rückgängig" [disabled]="!index" (click)="move(-1)"></button
+      ><button
+        appIcon="Redo2"
+        title="Wiederholen"
+        [disabled]="index===history.length-1"
+        (click)="move(1)"
+      ></button
+      ><i></i>
+      <button
+        class="primary"
+        [disabled]="!photo.naturalWidth"
+        (click)="open('Exportieren')"
+        title="Exportieren"
+      >
+        <span appIcon="Download"></span><span class="wide">Exportieren</span>
+      </button>
+    </div>
+  </header>
+  <main>
+    <div class="viewport" (wheel)="$event.preventDefault();scale($event.deltaY>0?-.25:.25)">
+      <canvas
+        #canvas
+        [class.pick]="pick"
+        [class.pan]="zoom>1"
+        [style.transform]="'translate('+dx+'px,'+dy+'px) scale('+zoom+')'"
+        (pointerdown)="start($event)"
+        (pointermove)="pan($event)"
+        (lostpointercapture)="drag=undefined"
+      ></canvas>
+      @if(compare||pick){<button class="badge" (click)="pick=false;compare=false;preview()">
+        {{pick?'Neutrale Stelle wählen':'Original'}} <span appIcon="X"></span></button
+      >}
+    </div>
+    <div class="toolbar">
+      <button [class.on]="compare" (click)="compare=!compare;preview()" title="Vorher / Nachher">
+        <span appIcon="Columns2"></span><span class="wide">Vergleichen</span>
+      </button>
+      <div class="zoom">
+        <button appIcon="Minus" title="Verkleinern" (click)="scale(-.25)"></button
+        ><button (click)="fit()">{{zoom===1?'Einpassen':(zoom*100)+' %'}}</button
+        ><button appIcon="Plus" title="Vergrößern" (click)="scale(.25)"></button>
+      </div>
+      <button [appIcon]="full?'Minimize':'Maximize'" title="Fokusansicht" (click)="full=!full;fit()"></button>
+    </div>
+  </main>
+  <section class="presets">
+    <div class="line">
+      <strong><span appIcon="Layers"></span>Presets</strong
+      ><select [(ngModel)]="collection" aria-label="Sammlung" (change)="strip.scrollLeft=0">
+        <option>Alle</option>
+        <option>FiRter</option>
+        <option>Eigene</option>
+      </select>
+      @if((e.preset.look|json)!=='{}'){<label class="amount"
+        >Stärke
+        <input
+          type="range"
+          [(ngModel)]="e.amount"
+          (input)="preview(true)"
+          (change)="commit()"
+        />{{e.amount}}%</label
+      >}
+      <div class="actions">
+        <button (click)="files.click()" title="Presets importieren">
+          <span appIcon="Upload"></span><span class="wide">Importieren</span></button
+        ><button appIcon="Settings2" title="Presets verwalten" (click)="open('Presets verwalten')"></button>
+      </div>
+    </div>
+    <div class="strip" #strip (wheel)="strip.scrollLeft=strip.scrollLeft+$event.deltaY">
+      @for(p of looks;track p){<button
+        class="tile"
+        [class.active]="e.preset.name===p.name && (e.preset.look|json)===(p.look|json)"
+        (click)="setLook(p)"
+      >
+        <img [src]="thumbs.get(p) || 'assets/Pragser-See.jpg'" alt="" /><span>{{p.name}}</span></button
+      >} @empty{<button (click)="files.click()">Lightroom- oder LightCraft-Presets importieren</button>}
+    </div>
+  </section>
+  <aside>
+    <nav>
+      <button class="mobile" [class.active]="mobilePresets" (click)="mobilePresets=true;pick=false">
+        <span appIcon="Layers"></span>Presets
+      </button>
+      @for(t of tabs;track t;let j=$index){<button
+        [class.active]="tab===j"
+        (click)="tab=j;mobilePresets=false;pick=false"
+      >
+        <span [appIcon]="t[1]"></span>{{t[0]}}</button
+      >}
+    </nav>
+    <article>
+      <div class="hist" [hidden]="tab>1"><canvas width="256" height="80" #graph></canvas></div>
+      @if(tab===0){ @for(section of sections;track section;let j=$index){
+      <div class="block">
+        <div class="line">
+          <button class="section" (click)="closed[j]=!closed[j]">
+            <span [appIcon]="j?'Palette':'Sun'"></span>{{section[0]}}<span
+              [appIcon]="closed[j]?'ChevronDown':'ChevronUp'"
+            ></span>
+          </button>
+          @if(j){<button
+            appIcon="Pipette"
+            title="Weißabgleich"
+            [class.on]="pick"
+            (click)="pick=!pick"
+          ></button
+          >}
+        </div>
+        @if(!closed[j]){@for(key of section[1];track key){@let limit=key==='exposure'?5:key==='hue'?180:100;
+        <label (dblclick)="e.values[key]=0;commit()"
+          >{{labels[key]}}<output
+            >{{e.values[key]>0?'+':''}}{{key==='exposure'?(e.values[key]|number:'1.2-2'):e.values[key]}}</output
+          >
+          <input
+            type="range"
+            [class]="key"
+            [min]="-limit"
+            [max]="limit"
+            [step]="key==='exposure'? 0.05 : 1"
+            [(ngModel)]="e.values[key]"
+            (input)="preview(true)"
+            (change)="commit()" /></label
+        >}}
+      </div>
+      } }@else if(tab===1){
+      <div class="block">
+        <strong>Weißabgleich</strong>
+        <div class="row">
+          <button class="secondary" [class.on]="pick" (click)="pick=!pick">
+            <span appIcon="Pipette"></span>Neutralpunkt</button
+          ><button (click)="e.gain=[1,1,1];e.values.temp=e.values.tint=0;commit()">Zurück</button>
+        </div>
+        <p>Wähle im Bild eine Stelle, die neutral erscheinen soll, etwa helles Laub.</p>
+      </div>
+      <div class="block">
+        <strong>Kanalmixer</strong>
+        <div class="row">
+          <button class="secondary" (click)="setMatrix(swap)">Rot ↔ Blau</button
+          ><button (click)="setMatrix(identity)">Normal</button>
+        </div>
+        @for(c of channels;track c;let j=$index){
+        <h4>{{c}}-Ausgabe</h4>
+        @for(ch of channels;track ch;let i=$index){<label
+          >{{ch}}<output>{{e.matrix[j*3+i]}} %</output
+          ><input
+            type="range"
+            min="-200"
+            max="200"
+            [(ngModel)]="e.matrix[j*3+i]"
+            (input)="preview(true)"
+            (change)="commit()" /></label
+        >}}
+      </div>
+      }@else if(tab===2){
+      <div class="block">
+        <strong>Seitenverhältnis</strong>
+        <div class="row">
+          @for(r of ratios;track r){<button
+            class="secondary"
+            [class.on]="e.ratio===r[1]"
+            (click)="e.ratio=r[1];commit()"
+          >
+            {{r[0]}}</button
+          >}
+        </div>
+        <label
+          >Bildbereich<output>{{e.size}} %</output
+          ><input type="range" min="5" [(ngModel)]="e.size" (input)="preview(true)" (change)="commit()"
+        /></label>
+        <label
+          >Horizontal<output>{{e.x}} %</output
+          ><input type="range" [(ngModel)]="e.x" (input)="preview(true)" (change)="commit()"
+        /></label>
+        <label
+          >Vertikal<output>{{e.y}} %</output
+          ><input type="range" [(ngModel)]="e.y" (input)="preview(true)" (change)="commit()"
+        /></label>
+        <div class="row">
+          <button class="secondary" (click)="e.turn=(e.turn+1)%4;commit()">
+            <span appIcon="RotateCw"></span>90°</button
+          ><button class="secondary" (click)="e.flip=!e.flip;commit()">
+            <span appIcon="FlipHorizontal"></span>Spiegeln
+          </button>
+        </div>
+      </div>
+      }@else{
+      <div class="block">
+        <strong>Rahmen</strong
+        ><label
+          >Breite<output>{{e.border}} %</output
+          ><input type="range" max="25" [(ngModel)]="e.border" (input)="preview(true)" (change)="commit()"
+        /></label>
+        <div class="row">
+          @for(c of ['#ffffff','#101114','#efe6d6','#f38daa'];track c){<button
+            class="swatch"
+            [style.background]="c"
+            (click)="e.color=c;e.border=e.border||4;commit()"
+            [title]="c"
+          ></button
+          >}<input
+            type="color"
+            aria-label="Rahmenfarbe"
+            [(ngModel)]="e.color"
+            (input)="preview(true)"
+            (change)="commit()"
+          />
+        </div>
+      </div>
+      }
+    </article>
+    <footer>
+      <button (click)="reset()"><span appIcon="RotateCcw"></span>Alles zurücksetzen</button>
+    </footer>
+  </aside>
+</div>
+<dialog #modal>
+  <div class="line">
+    <strong>{{dialog}}</strong
+    ><button class="actions" appIcon="X" title="Schließen" (click)="modal.close()"></button>
   </div>
-</ion-content>
+  @if(dialog==='Exportieren'){
+  <label>Dateiname<input type="text" [(ngModel)]="exportName" /></label>
+  <label
+    >Format<select [(ngModel)]="mime">
+      <option value="image/jpeg">JPEG</option>
+      <option value="image/png">PNG</option>
+    </select></label
+  >
+  @if(mime==='image/jpeg'){<label
+    >Qualität<output>{{quality}} %</output><input type="range" min="10" [(ngModel)]="quality" /></label
+  >}
+  <label
+    >Größe<select [(ngModel)]="max">
+      <option [ngValue]="0">Volle Auflösung</option>
+      @for(n of [3840,2048,1080];track n){
+      <option [ngValue]="n">Max. {{n}} px</option>
+      }
+    </select></label
+  >
+  <p>{{output[0]}} × {{output[1]}} px · Ohne EXIF-Daten</p>
+  <button class="primary" [disabled]="busy" (click)="export()">
+    {{busy?'Export läuft …':'Datei speichern'}}
+  </button>
+  @if(android){<button class="secondary" [disabled]="busy" (click)="export(true)">In Galerie speichern</button
+  >} }@else if(dialog==='Presets verwalten'){
+  <p>
+    Lightroom (.xmp, .lrtemplate), LightCraft (.lcpreset) oder ZIP. Globale Licht- und Farbwerte werden
+    angenähert. Profile, Masken und weitere Spezialeffekte entfallen.
+  </p>
+  <button class="primary" (click)="files.click()">Presets importieren</button>
+  @for(p of custom;track p){
+  <div class="line">
+    <input
+      type="text"
+      [value]="p.name"
+      #name
+      (change)="rename(p,name.value)"
+      aria-label="Preset umbenennen"
+    /><button appIcon="Trash2" title="Löschen" (click)="remove(p)"></button>
+  </div>
+  } }@else{
+  <p>FiRter · Lokale Fotoentwicklung für Infrarot und Farbe. Deine Bilder bleiben auf diesem Gerät.</p>
+  <p>Beispiel: Pragser Wildsee, Foto von Luca Bravo auf Unsplash, digital in IR-Falschfarben bearbeitet.</p>
+  <button class="secondary" (click)="load();modal.close()">Beispielbild laden</button>} @if(message){
+  <p>{{message}}</p>
+  }
+</dialog>
+@if(message){
+<div class="toast" role="status">{{message}}</div>
+} @if(install()){
+<div class="toast invite">
+  <span appIcon="MonitorDown"></span>FiRter installieren?<button
+    class="primary"
+    (click)="install()?.prompt();install.set(null)"
+  >
+    Installieren</button
+  ><button appIcon="X" title="Nein danke" (click)="install.set(null)"></button>
+</div>
+}

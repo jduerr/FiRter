@@ -68,3 +68,22 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Lokale Signierung und Release-Artefakte
+/releases/
+*.apk
+*.aab
+*.idsig
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+*.cred
+**/key.properties
+**/keystore.properties
+**/signing.properties
+**/google-services.json
+.env
+.env.*

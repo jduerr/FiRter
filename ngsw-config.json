@@ -1,0 +1,10 @@
+{
+  "index": "/index.html",
+  "assetGroups": [
+    {
+      "name": "editor",
+      "installMode": "prefetch",
+      "resources": { "files": ["/index.html", "/*.js", "/*.css", "/media/**", "/assets/**"] }
+    }
+  ]
+}

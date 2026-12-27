@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">FiRter</string>
+    <string name="title_activity_main">FiRter</string>
+    <string name="package_name">de.whilecoffee.firterapp</string>
+    <string name="custom_url_scheme">de.whilecoffee.firterapp</string>
+</resources>
