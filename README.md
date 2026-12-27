@@ -11,8 +11,8 @@ Lokaler IR-Fotoeditor mit Ionic/Angular und Capacitor. Android-ID: `de.whilecoff
 
 ## Installation
 
-- **Android ab 8.0:** Die signierte APK ist als Anhang eines GitHub-Releases vorgesehen. Beim Wechsel von einer lokal installierten Debug-APK muss diese zuerst deinstalliert werden. Dabei gehen lokal gespeicherte Presets verloren. Importdateien vorher sichern.
-- **Browser:** Die PWA benötigt für die Installation HTTPS oder localhost. Nach dem ersten vollständigen Laden kann sie offline gestartet werden.
+- **Android ab 8.0:** [Signierte APK herunterladen](https://github.com/jduerr/FiRter/releases/latest) und die SHA-256-Prüfsumme vergleichen. Beim Wechsel von einer lokal installierten Debug-APK muss diese zuerst deinstalliert werden. Dabei gehen lokal gespeicherte Presets verloren. Importdateien vorher sichern.
+- **Browser:** [FiRter öffnen](https://jduerr.github.io/FiRter/). Die PWA benötigt für die Installation HTTPS oder localhost. Nach dem ersten vollständigen Laden kann sie offline gestartet werden.
 - [Versionshinweise](CHANGELOG.md) · [Release und GitHub Pages](docs/RELEASE.md)
 
 ## Start und Build
@@ -52,3 +52,17 @@ Globale Licht- und Farbregler, Weißabgleich, Schwarzweiß, Vignette, HSL-Bände
 ## Tests und Bildquelle
 
 `npm test -- --watch=false` und `npm run lint`. Das [Landschaftsfoto](https://images.unsplash.com/photo-1470770841072-f978cf4d019e) von Luca Bravo wurde für FiRter digital in IR-Falschfarben bearbeitet ([Unsplash-Lizenz](https://unsplash.com/license)). Das Blendenlogo ist als SVG in `src/assets/icon/lens.svg` enthalten. Bedienicons: Lucide. Schrift: Inter.
+
+## Lizenz und Namensnennung
+
+Die eigenen Beiträge zu FiRter einschließlich des Blendenlogos stehen unter der [MIT-Lizenz](LICENSE), © 2026 Johannes Dürr (WhileCoffee). Bei Weitergabe von Kopien oder wesentlichen Teilen müssen der Copyright- und der vollständige Lizenzhinweis erhalten bleiben. Eine sichtbare Nennung in jeder Benutzeroberfläche verlangt MIT nicht.
+
+Die [Drittanbieterhinweise](src/assets/THIRD_PARTY_NOTICES.txt) sind Bestandteil der Verteilung. In der App: **FiRter-Logo → Lizenzen und Bildnachweis**. Bei Änderungen der Abhängigkeiten die Hinweise anhand von `package-lock.json`, `www/3rdpartylicenses.txt` und `android/gradlew -p android :app:dependencies --configuration releaseRuntimeClasspath` prüfen und aktualisieren.
+
+- [Beispielfoto von Luca Bravo](https://unsplash.com/photos/zAjdgNXsMeg), auch in den Screenshots: [Unsplash License](https://unsplash.com/license), für FiRter in Falschfarben bearbeitet. Das Foto ist von MIT ausgenommen.
+- Inter: SIL Open Font License 1.1. Lucide einschließlich der Feather-Anteile: ISC und MIT. Ionic, Capacitor und Angular: MIT. RxJS, AndroidX, Kotlin, Cordova und Gradle Wrapper: Apache-2.0. Weitere Komponenten und vollständige Texte siehe Drittanbieterhinweise.
+- Die Namen Lightroom und LightCraft bezeichnen die unterstützten Dateiformate. Das Projekt ist unabhängig. Der Importer ist eine eigene Implementierung; keine fremden Presets oder Programmteile dieser Editoren sind enthalten.
+
+## Datenschutz
+
+FiRter verarbeitet die Bilder lokal. Die App verwendet weder Analyse- noch Werbedienste. Importierte Presets und die Entscheidung zur Installationsabfrage verbleiben im lokalen Speicher. Beim Aufruf der Webversion verarbeitet GitHub Pages Verbindungsdaten, einschließlich der IP-Adresse ([GitHub-Datenschutz](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)). Kontakt: [Johannes Dürr](https://github.com/jduerr).

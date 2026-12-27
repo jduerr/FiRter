@@ -1,4 +1,4 @@
-# FiRter 1.0.0
+# FiRter 1.0.1
 
 Erste Android- und Web-Version für die lokale Entwicklung von JPEG- und PNG-Aufnahmen.
 
@@ -9,4 +9,4 @@ Erste Android- und Web-Version für die lokale Entwicklung von JPEG- und PNG-Auf
 
 Die Preset-Umsetzung ist eine Annäherung. Masken und proprietäre Profile werden nicht übernommen. Die native Galerieablage wurde noch nicht auf einem Android-Gerät geprüft.
 
-**Android:** `de.whilecoffee.firterapp`, Version 1.0.0 (1), ab Android 8.0. Beim Umstieg von der Debug-APK zuerst die Preset-Quelldateien sichern und die Debug-App deinstallieren.
+**Android:** `de.whilecoffee.firterapp`, Version 1.0.1 (2), ab Android 8.0. Beim Umstieg von der Debug-APK zuerst die Preset-Quelldateien sichern und die Debug-App deinstallieren.

@@ -5,15 +5,15 @@
 CI prüft Web und Android ohne privaten Schlüssel. Signiert wird lokal auf Linux mit Node 24, JDK 25, `ANDROID_HOME`, Android SDK 37.0, Build Tools 37.0.0 und systemd-creds. Die APK und ihre SHA-256-Datei sind Release-Anhänge und werden nicht in Git versioniert.
 
 1. Bei Updates `version` in `package.json` und Lockfile sowie `versionName` in `android/app/build.gradle` synchron erhöhen, `versionCode` hochzählen und `CHANGELOG.md` aktualisieren.
-2. Auf dem Signierrechner `npm ci` und `npm run release:android -- v1.0.0` ausführen. Das Skript prüft Paketname, Version, Alignment und Signatur. Die Ausgaben liegen in `releases/v1.0.0/`.
-3. Mit `sha256sum -c FiRter-1.0.0.apk.sha256` im Ausgabeverzeichnis prüfen. Auf einem Gerät Installation, Bildimport, Presets und Export testen.
+2. Auf dem Signierrechner `npm ci` und `npm run release:android -- v1.0.1` ausführen. Das Skript prüft Paketname, Version, Alignment und Signatur. Die Ausgaben liegen in `releases/v1.0.1/`.
+3. Mit `sha256sum -c FiRter-1.0.1.apk.sha256` im Ausgabeverzeichnis prüfen. Auf einem Gerät Installation, Bildimport, Presets und Export testen.
 4. Erst nach Freigabe den geprüften Commit und das zugehörige Tag pushen. Beispiel für den ersten Entwurf bei konfiguriertem `origin`:
 
 ```sh
 git push -u origin HEAD
-git push origin v1.0.0
-gh release create v1.0.0 --draft --verify-tag --title 'FiRter 1.0.0' \
-  --notes-file CHANGELOG.md releases/v1.0.0/FiRter-1.0.0.apk{,.sha256}
+git push origin v1.0.1
+gh release create v1.0.1 --draft --verify-tag --title 'FiRter 1.0.1' \
+  --notes-file CHANGELOG.md releases/v1.0.1/FiRter-1.0.1.apk{,.sha256}
 ```
 
 ### Schlüssel sichern

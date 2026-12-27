@@ -253,7 +253,9 @@
     <strong>{{dialog}}</strong
     ><button class="actions" appIcon="X" title="Schließen" (click)="modal.close()"></button>
   </div>
-  @if(dialog==='Exportieren'){
+  @if(dialog==='Lizenzen'){
+  <pre class="licenses">{{licenses}}</pre>
+  } @else if(dialog==='Exportieren'){
   <label>Dateiname<input type="text" [(ngModel)]="exportName" /></label>
   <label
     >Format<select [(ngModel)]="mime">
@@ -296,6 +298,9 @@
   } }@else{
   <p>FiRter · Lokale Fotoentwicklung für Infrarot und Farbe. Deine Bilder bleiben auf diesem Gerät.</p>
   <p>Beispiel: Pragser Wildsee, Foto von Luca Bravo auf Unsplash, digital in IR-Falschfarben bearbeitet.</p>
+  <p>© 2026 Johannes Dürr (WhileCoffee) · MIT-Lizenz</p>
+  <p>Presets und die Installationsabfrage werden lokal gespeichert. Beim Aufruf über GitHub Pages verarbeitet GitHub Verbindungsdaten wie die IP-Adresse.</p>
+  <button class="secondary" (click)="showLicenses()">Lizenzen und Bildnachweis</button>
   <button class="secondary" (click)="load();modal.close()">Beispielbild laden</button>} @if(message){
   <p>{{message}}</p>
   }

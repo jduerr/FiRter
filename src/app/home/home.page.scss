@@ -682,3 +682,12 @@ button.compact {
     padding: 0 4px;
   }
 }
+
+.licenses {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+  font: 12px/1.55 monospace;
+  max-height: 60dvh;
+  overflow-y: auto;
+}

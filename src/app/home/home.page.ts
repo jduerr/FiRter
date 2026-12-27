@@ -84,6 +84,19 @@ export class HomePage implements AfterViewInit, OnDestroy {
   busy = false;
   message = '';
   dialog = '';
+  licenses = '';
+
+  async showLicenses() {
+    this.dialog = 'Lizenzen';
+    try {
+      const response = await fetch('assets/THIRD_PARTY_NOTICES.txt');
+      if (!response.ok) throw new Error();
+      this.licenses = await response.text();
+    } catch {
+      this.licenses = 'Lizenztexte nicht verfügbar. Siehe github.com/jduerr/FiRter.';
+    }
+    this.cd.markForCheck();
+  }
   mobilePresets = false;
   photo = new Image();
   filename = 'Pragser-See.jpg';
